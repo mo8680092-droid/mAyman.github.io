@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Horse - متجر إلكتروني</title>
+    
+    <!-- Google Fonts (Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables for Easy Theme Change */
+        :root {
+            --primary-color: #000000; 
+            --secondary-color: #000000; 
+            --accent-color: #e74c3c; 
+            --light-color: #f4f4f4; 
+            --dark-color: #000000; 
+            --text-color: #333;
+        }
+
+        /* Basic Reset & Body Style */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background-color: var(--dark-color);
+            color: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .main-nav ul li {
+            margin-left: 25px;
+        }
+
+        .main-nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: #cccccc;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar {
+            padding: 8px 12px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            margin-left: 15px;
+            background-color: #333;
+            color: #fff;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -8px;
+            left: -12px;
+            background-color: var(--accent-color);
+            color: #fff;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1771&q=80') no-repeat center center/cover;
+            height: 60vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            border: 1px solid #fff;
+        }
+
+        .btn:hover {
+            background-color: #333;
+        }
+
+        /* === NEW: Categories Section Styles === */
+        .categories-section {
+            padding: 4rem 0;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .category-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            transition: transform 0.3s ease;
+        }
+        .category-card:hover {
+            transform: scale(1.05);
+        }
+        .category-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        .category-content {
+            position: relative;
+            z-index: 1;
+        }
+        .category-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .category-content .btn {
+            border-color: #fff;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark-color);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--dark-color);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #333;
+        }
+        
+        .product-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* FAQ Section Styles */
+        .faq-section { padding: 4rem 0; background-color: #fff; }
+        .faq-container { max-width: 800px; margin: auto; }
+        .faq-item { background-color: #f9f9f9; margin-bottom: 15px; border-radius: 8px; border: 1px solid #eee; overflow: hidden; }
+        .faq-question { width: 100%; background-color: transparent; border: none; padding: 20px; font-size: 1.1rem; font-weight: 500; text-align: right; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background-color 0.3s ease; }
+        .faq-question:hover { background-color: #f1f1f1; }
+        .faq-question i { transition: transform 0.3s ease; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease-out; padding: 0 20px; }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 0 20px 20px; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--dark-color);
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Cart Dropdown Styles */
+        .cart-dropdown { position: absolute; top: 100%; left: 0; background-color: white; min-width: 300px; box-shadow: 0 8px 16px rgba(0,0,0,0.2); z-index: 1001; border-radius: 8px; display: none; flex-direction: column; }
+        .cart-dropdown.show { display: flex; }
+        .cart-items { max-height: 300px; overflow-y: auto; padding: 10px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .cart-item:last-child { border-bottom: none; }
+        .cart-item-info { flex-grow: 1; margin-right: 10px; }
+        .cart-item-name { font-weight: 500; }
+        .cart-item-price { color: var(--accent-color); }
+        .remove-from-cart-btn { background: none; border: none; color: var(--accent-color); cursor: pointer; font-size: 1.2rem; }
+        .cart-total { padding: 15px; font-weight: bold; font-size: 1.2rem; text-align: center; border-top: 2px solid #eee; }
+        .empty-cart-message { padding: 20px; text-align: center; color: #777; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 15px; }
+            .main-nav ul { padding: 10px 0; }
+            .hero h1 { font-size: 2rem; }
+            .category-content h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">Black Horse</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="index.html#products">المنتجات</a></li>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <input type="text" class="search-bar" placeholder="ابحث عن منتج...">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                    <div id="cart-dropdown" class="cart-dropdown">
+                        <div id="cart-items" class="cart-items"></div>
+                        <div id="cart-total" class="cart-total"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>مجموعة الأناقة الجديدة</h1>
+            <p>اكتشف أحدث صيحات الموضة وأجمل الملابس لموسمك</p>
+            <a href="#categories" class="btn">تسوق الآن</a>
+        </section>
+
+        <!-- === NEW: Categories Section === -->
+        <section id="categories" class="categories-section">
+            <div class="container">
+                <div class="categories-grid">
+                    <div class="category-card" style="background-image: url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1934&q=80');">
+                        <div class="category-content">
+                            <h2>رجالي</h2>
+                            <a href="?category=men" class="btn">تسوق الآن</a>
+                        </div>
+                    </div>
+                    <div class="category-card" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1934&q=80');">
+                        <div class="category-content">
+                            <h2>نسائي</h2>
+                            <a href="?category=women" class="btn">تسوق الآن</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="products-section">
+            <div class="container">
+                <h2 class="section-title">منتجاتنا المميزة</h2>
+                <!-- Products will be dynamically inserted here by JavaScript -->
+                <div id="product-grid-container" class="product-grid"></div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <h2 class="section-title">الأسئلة الشائعة</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFAQ(this)">
+                            ما هي طرق الدفع المتاحة؟
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>نقبل جميع بطاقات الائتمان الرئيسية (فيزا، ماستر كارد)، والدفع عند الاستلام، والمحافظ الإلكترونية مثل أبل باي.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFAQ(this)">
+                            كم تستغرق عملية الشحن؟
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>يتم شحن الطلبات خلال 3-5 أيام عمل داخل المدن الكبرى، و 5-7 أيام عمل لباقي المناطق.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFAQ(this)">
+                            هل يمكنني إرجاع أو استبدال المنتج؟
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>نعم، يمكنك إرجاع المنتج خلال 14 يوماً من تاريخ الاستلام بشرط أن يكون في حالته الأصلية وبالعبوة الأصلية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 Black Horse. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Cart, Products, and FAQ -->
+    <script>
+        // 1. "Database" of our products, now with categories
+        const products = {
+            p1: { id: 'p1', name: 'تيشيرت قطني كلاسيكي', price: 350, category: 'men', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1780&q=80' },
+            p2: { id: 'p2', name: 'جينز رجالي أزرق', price: 650, category: 'men', image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80' },
+            p3: { id: 'p3', name: 'فستان سهرة أنيق', price: 1100, category: 'women', image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1780&q=80' },
+            p4: { id: 'p4', name: 'جاكيت جلد أسود', price: 1500, category: 'men', image: 'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80' }
+        };
+
+        // 2. The cart state
+        let cart = [];
+        const cartCountElement = document.getElementById('cart-count');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalContainer = document.getElementById('cart-total');
+        const cartDropdown = document.getElementById('cart-dropdown');
+        const productGridContainer = document.getElementById('product-grid-container');
+
+        // 3. Cart Functions
+        function addToCart(productId) {
+            const productToAdd = products[productId];
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) { alert('هذا المنتج موجود بالفعل في السلة!'); } 
+            else { cart.push({ ...productToAdd, quantity: 1 }); updateCartUI(); }
+        }
+        function removeFromCart(productId) { cart = cart.filter(item => item.id !== productId); updateCartUI(); }
+        function toggleCart() { cartDropdown.classList.toggle('show'); }
+        function updateCartUI() {
+            cartItemsContainer.innerHTML = '';
+            if (cart.length === 0) { cartItemsContainer.innerHTML = '<p class="empty-cart-message">السلة فارغة</p>'; cartTotalContainer.innerHTML = ''; } 
+            else {
+                let totalPrice = 0;
+                cart.forEach(item => {
+                    totalPrice += item.price * item.quantity;
+                    const cartItemElement = document.createElement('div'); cartItemElement.classList.add('cart-item');
+                    cartItemElement.innerHTML = `<div class="cart-item-info"><div class="cart-item-name">${item.name}</div><div class="cart-item-price">${item.price} ج.م</div></div><button class="remove-from-cart-btn" onclick="removeFromCart('${item.id}')"><i class="fas fa-trash"></i></button>`;
+                    cartItemsContainer.appendChild(cartItemElement);
+                });
+                cartTotalContainer.innerHTML = `المجموع: ${totalPrice} ج.م`;
+            }
+            cartCountElement.innerText = cart.length;
+        }
+
+        // 4. NEW: Function to render products dynamically
+        function renderProducts(productsToRender) {
+            productGridContainer.innerHTML = ''; // Clear existing products
+            if (productsToRender.length === 0) {
+                productGridContainer.innerHTML = '<p style="text-align: center; width: 100%; grid-column: 1 / -1;">لا توجد منتجات في هذه الفئة حالياً.</p>';
+                return;
+            }
+            productsToRender.forEach(product => {
+                const productCard = document.createElement('article');
+                productCard.classList.add('product-card');
+                productCard.innerHTML = `
+                    <a href="product.html?id=${product.id}" class="product-link">
+                        <img src="${product.image}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                    </a>
+                    <p class="product-price">${product.price} ج.م</p>
+                    <button class="add-to-cart-btn" onclick="addToCart('${product.id}')">أضف للسلة</button>
+                `;
+                productGridContainer.appendChild(productCard);
+            });
+        }
+
+        // 5. Function to toggle FAQ items
+        function toggleFAQ(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+            if (!isActive) { item.classList.add('active'); }
+        }
+
+        // 6. Main logic on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get the category from the URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const currentCategory = urlParams.get('category');
+
+            let productsToShow = Object.values(products); // Start with all products
+
+            if (currentCategory && ['men', 'women'].includes(currentCategory)) {
+                // Filter products based on the category
+                productsToShow = Object.values(products).filter(p => p.category === currentCategory);
+            }
+            
+            // Render the filtered or all products
+            renderProducts(productsToShow);
+
+            // Initial render for the cart
+            updateCartUI();
+        });
+
+        // Close the cart if the user clicks outside of it
+        window.onclick = function(event) {
+            if (!event.target.matches('.cart-icon') && !event.target.matches('.fa-shopping-cart')) {
+                if (cartDropdown.classList.contains('show')) {
+                    cartDropdown.classList.remove('show');
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
